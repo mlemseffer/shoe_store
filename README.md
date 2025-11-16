@@ -1,5 +1,10 @@
 # 👟 Shoe Store - Application de Vente de Chaussures
 
+![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-brightgreen?logo=springboot)
+![Maven](https://img.shields.io/badge/Maven-3.9-red?logo=apachemaven)
+![License](https://img.shields.io/badge/License-MIT-blue)
+
 Application web moderne de vente de chaussures développée avec **Spring Boot** et **Thymeleaf**.
 
 ## 🚀 Fonctionnalités
