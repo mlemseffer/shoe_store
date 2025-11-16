@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoe Store - Boutique de Chaussures</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shoe-prints"></i>
+                <a th:href="@{/}">Shoe Store</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Accueil</a></li>
+                <li><a th:href="@{/shoes}">Catalogue</a></li>
+                <li><a th:href="@{/admin/shoes}">Admin</a></li>
+                <li><a th:href="@{/cart}" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Panier
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue chez Shoe Store</h1>
+            <p>Découvrez notre collection exclusive de chaussures</p>
+            <a th:href="@{/shoes}" class="btn btn-primary">Voir le Catalogue</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="categories">
+            <h2>Catégories</h2>
+            <div class="category-grid">
+                <div class="category-card" th:each="category : ${categories}">
+                    <a th:href="@{/shoes(category=${category})}">
+                        <i class="fas fa-shoe-prints"></i>
+                        <h3 th:text="${category}"></h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-products">
+            <h2>Produits Vedettes</h2>
+            <div class="product-grid">
+                <div class="product-card" th:each="shoe : ${shoes}" th:if="${shoeStat.index < 6}">
+                    <div class="product-image">
+                        <i class="fas fa-shoe-prints fa-5x"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 th:text="${shoe.name}"></h3>
+                        <p class="brand" th:text="${shoe.brand}"></p>
+                        <p class="price" th:text="${#numbers.formatDecimal(shoe.price, 0, 2)} + ' €'"></p>
+                        <div class="product-actions">
+                            <a th:href="@{/shoes/{id}(id=${shoe.id})}" class="btn btn-secondary">Détails</a>
+                            <form th:action="@{/cart/add}" method="post" style="display: inline;">
+                                <input type="hidden" name="shoeId" th:value="${shoe.id}">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Shoe Store. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

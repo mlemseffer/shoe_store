@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panier - Shoe Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shoe-prints"></i>
+                <a th:href="@{/}">Shoe Store</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Accueil</a></li>
+                <li><a th:href="@{/shoes}">Catalogue</a></li>
+                <li><a th:href="@{/admin/shoes}">Admin</a></li>
+                <li><a th:href="@{/cart}" class="cart-link active">
+                    <i class="fas fa-shopping-cart"></i> Panier
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1><i class="fas fa-shopping-cart"></i> Mon Panier</h1>
+
+        <div th:if="${#lists.isEmpty(cartItems)}" class="empty-state">
+            <i class="fas fa-shopping-cart fa-4x"></i>
+            <h2>Votre panier est vide</h2>
+            <p>Commencez vos achats maintenant !</p>
+            <a th:href="@{/shoes}" class="btn btn-primary">Voir le Catalogue</a>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(cartItems)}" class="cart-container">
+            <div class="cart-items">
+                <div class="cart-item" th:each="item : ${cartItems}">
+                    <div class="item-image">
+                        <i class="fas fa-shoe-prints fa-3x"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3 th:text="${item.shoe.name}"></h3>
+                        <p th:text="${item.shoe.brand}"></p>
+                        <p class="item-details">
+                            <span>Taille: <span th:text="${item.shoe.size}"></span></span> | 
+                            <span>Couleur: <span th:text="${item.shoe.color}"></span></span>
+                        </p>
+                        <p class="price" th:text="${#numbers.formatDecimal(item.shoe.price, 0, 2)} + ' €'"></p>
+                    </div>
+                    <div class="item-actions">
+                        <form th:action="@{/cart/update/{id}(id=${item.id})}" method="post" class="quantity-form">
+                            <label>Quantité:</label>
+                            <input type="number" name="quantity" th:value="${item.quantity}" 
+                                   min="1" th:max="${item.shoe.stock}" onchange="this.form.submit()">
+                        </form>
+                        <p class="subtotal">
+                            Sous-total: <strong th:text="${#numbers.formatDecimal(item.subtotal, 0, 2)} + ' €'"></strong>
+                        </p>
+                        <form th:action="@{/cart/remove/{id}(id=${item.id})}" method="post">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2>Résumé</h2>
+                <div class="summary-line">
+                    <span>Sous-total:</span>
+                    <span th:text="${#numbers.formatDecimal(total, 0, 2)} + ' €'"></span>
+                </div>
+                <div class="summary-line">
+                    <span>Livraison:</span>
+                    <span>Gratuit</span>
+                </div>
+                <hr>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <span th:text="${#numbers.formatDecimal(total, 0, 2)} + ' €'"></span>
+                </div>
+                <a th:href="@{/cart/checkout}" class="btn btn-primary btn-large">
+                    <i class="fas fa-credit-card"></i> Passer la commande
+                </a>
+                <form th:action="@{/cart/clear}" method="post" style="margin-top: 10px;">
+                    <button type="submit" class="btn btn-secondary btn-large">
+                        <i class="fas fa-trash-alt"></i> Vider le panier
+                    </button>
+                </form>
+                <a th:href="@{/shoes}" class="btn btn-secondary btn-large" style="margin-top: 10px;">
+                    <i class="fas fa-arrow-left"></i> Continuer mes achats
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Shoe Store. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

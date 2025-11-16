@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - Shoe Store</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shoe-prints"></i>
+                <a th:href="@{/}">Shoe Store</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Accueil</a></li>
+                <li><a th:href="@{/shoes}">Catalogue</a></li>
+                <li><a th:href="@{/admin/shoes}" class="active">Admin</a></li>
+                <li><a th:href="@{/cart}" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i> Panier
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-header">
+            <h1><i class="fas fa-cog"></i> Administration des Produits</h1>
+            <a th:href="@{/admin/shoes/new}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Ajouter un produit
+            </a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(shoes)}" class="empty-state">
+            <i class="fas fa-box-open fa-4x"></i>
+            <h2>Aucun produit</h2>
+            <p>Commencez par ajouter votre premier produit</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(shoes)}" class="admin-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Marque</th>
+                        <th>Prix</th>
+                        <th>Taille</th>
+                        <th>Couleur</th>
+                        <th>Catégorie</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="shoe : ${shoes}">
+                        <td th:text="${shoe.id}"></td>
+                        <td th:text="${shoe.name}"></td>
+                        <td th:text="${shoe.brand}"></td>
+                        <td th:text="${#numbers.formatDecimal(shoe.price, 0, 2)} + ' €'"></td>
+                        <td th:text="${shoe.size}"></td>
+                        <td th:text="${shoe.color}"></td>
+                        <td th:text="${shoe.category}"></td>
+                        <td>
+                            <span th:class="${shoe.stock == 0} ? 'badge badge-danger' : (${shoe.stock <= 5} ? 'badge badge-warning' : 'badge badge-success')"
+                                  th:text="${shoe.stock}"></span>
+                        </td>
+                        <td class="action-buttons">
+                            <a th:href="@{/admin/shoes/edit/{id}(id=${shoe.id})}" class="btn btn-small btn-secondary">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a th:href="@{/admin/shoes/delete/{id}(id=${shoe.id})}" 
+                               class="btn btn-small btn-danger"
+                               onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Shoe Store. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
